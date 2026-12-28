@@ -1,4 +1,4 @@
-name: Publish Finalden Kacis V3.1
+name: Publish Finalden Kacis V3.3
 on:
   push:
     branches: [main]
@@ -18,8 +18,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Restore and verify WebGL release
         run: |
-          cat release-v3.1.part00 release-v3.1.part01 release-v3.1.part02 > "$RUNNER_TEMP/release.zip"
-          echo "24b4c94d340dea0f370c6d40156c3d0d81649f69b983e02ea5a5ad9c854f5886  $RUNNER_TEMP/release.zip" | sha256sum -c -
+          cat release-v3.3.part00 release-v3.3.part01 release-v3.3.part02 > "$RUNNER_TEMP/release.zip"
+          echo "1cb0e04f1f4236a6614586e6b70d89cd57dffcd9857f7018c26d416b9d561a85  $RUNNER_TEMP/release.zip" | sha256sum -c -
           mkdir _site
           unzip -q "$RUNNER_TEMP/release.zip" -d _site
           test -s _site/index.html
